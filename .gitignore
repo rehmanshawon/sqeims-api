@@ -36,6 +36,9 @@ lerna-debug.log*
 !.vscode/extensions.json
 
 .env
+.env-backup
+.env.local
+.env.*.local
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
@@ -50,3 +53,4 @@ generated-invoices
 # e2e Tests
 **/e2e*.csv
 **/e2e/e2e*.xlsx
+.env-backup
