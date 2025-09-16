@@ -1,0 +1,31 @@
+export const expectedSheetNames = [
+  "Country-of-Origin",
+  "Invoice-Currency-Code",
+  // "Harmonized-System-Code",
+  "e-Invoice-Type",
+  // "Buyer-Type",
+  "Tax-Type",
+  "Frequency-of-Billing",
+  'MSIC-Code',
+  'MSIC-Category',
+  "Payment-Mode",
+  "Classification",
+  'State-Code',
+  'Measurement',
+];
+
+export const columnNamesOfSheets = {
+  "Country-of-Origin": ["Code", "Country"],
+  "Invoice-Currency-Code": ["Code", "Currency"],
+  // "Harmonized-System-Code": ["Code", "Description"],
+  "e-Invoice-Type": ["Code", "Examples"],
+  // "Buyer-Type": ["Code", "Description"],
+  "Tax-Type": ["Code", "Description"],
+  "Frequency-of-Billing": ["Code", "Description"],
+  "Payment-Mode": ["Code", "Payment Method"],
+  "Classification": ["Code", "Description", "ExtraAllowedTexts"],
+  "MSIC-Code": ["Code", "Description", "Category"],
+  "MSIC-Category": ["Description", "Group", "Parent"],
+  "State-Code": ["Code", "State"],
+  "Measurement": ["Code", "Name", "Description"],
+};

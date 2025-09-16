@@ -1,0 +1,56 @@
+version: '3'
+services:
+  nestjs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sqeims-api:dev
+    environment:
+      NODE_ENV: production
+
+      ## BaseUrl
+      SITE_URL: https://eims.skill-quotient.com
+      API_SERVER_URL: https://eimsapi.skill-quotient.com
+      FORGET_PASS_EXPIRY_IN_MINUTES: 120
+
+      DEV_IRBM_API_SERVER_URL: http://localhost:5001
+      PROD_IRBM_API_SERVER_URL: https://sqeims-irbm.skill-quotient.com
+
+      ## JWT CONFIG
+      JWT_SECRET_KEY: FDJKASFDUFE7WQ68723$%$DFGUY3$
+      JWT_EXPIRATION_TIME: 84600
+
+      #ENCRYPT CODE GENERATOR
+      ENCRYPT_ALGORITHM: aes-256-ctr
+      ENCRYPT_SECRET_KEY: df1fab83ade64a836cf0fb6aa8bc9876
+      ENCRYPT_SECRET_PASS: KRSFDUFZE7WAQ68723$%
+      ENCRYPT_RAND_LEN: 16
+
+      # DB CONFIGURATION
+      DB_TYPE: mysql
+      DB_HOST: mysql-db
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: 053164660
+      DB_DATABASE: sqeimsdb
+      DB_SYNC: true
+      DB_LOGGING: false
+      DB_AUTO_LOAD_ENTITIES: true
+
+    ports:
+      - "4001:3001"
+    networks:
+      - my-network
+    depends_on:
+      - mysql-db
+
+  mysql-db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: 053164660
+      MYSQL_DATABASE: sqeimsdb
+    networks:
+      - my-network
+
+networks:
+  my-network:

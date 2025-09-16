@@ -1,0 +1,1 @@
+export const CACHE_ACL = 'cache.acl';

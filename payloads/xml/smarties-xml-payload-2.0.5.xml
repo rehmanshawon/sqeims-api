@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root>
+	<eInvoiceNo>IN2024-0527-0238</eInvoiceNo>
+	<originalInvRefNo>IN2024-0527-02038</originalInvRefNo>
+	<freqOfBill>04</freqOfBill>
+	<billRefNumber>A1234567890</billRefNumber>
+	<eInvoiceDate>2024-07-01</eInvoiceDate>
+	<eInvoiceTime>2024-07-01T01:30:00Z</eInvoiceTime>
+	<totalExcludingTax>3195</totalExcludingTax>
+	<totalIncludingTax>3514.5</totalIncludingTax>
+	<roundingAmount>0</roundingAmount>
+	<totalAdditionalDiscountAmount>0</totalAdditionalDiscountAmount>
+	<totalAdditionalDiscountDetails>
+		<additionalDiscountAmount>number</additionalDiscountAmount>
+		<additionalDiscountReason>string</additionalDiscountReason>
+	</totalAdditionalDiscountDetails>
+	<invoiceVersion>1.0</invoiceVersion>
+	<invoiceCurrencyCode>MYR</invoiceCurrencyCode>
+	<companyCode>C2865016060</companyCode>
+	<invoiceType>01</invoiceType>
+	<billingStartDate>2024-05-01</billingStartDate>
+	<billingEndDate>2024-05-29</billingEndDate>
+	<exchangeRate>1.0</exchangeRate>
+	<amountExemptedTax>0</amountExemptedTax>
+	<detailsOfTaxExemtion>string</detailsOfTaxExemtion>
+	<paymentMode>05</paymentMode>
+	<bankAccountNumber>string</bankAccountNumber>
+	<prepaymentAmount>1000.00</prepaymentAmount>
+	<prepaymentDate>2024-05-24</prepaymentDate>
+	<prepaymentTime>08:23:59Z</prepaymentTime>
+	<prepaymentReferenceNumber>string</prepaymentReferenceNumber>
+	<paymentTerms>Payment method is Debit</paymentTerms>
+	<refNoOfCustomForm_1_9_etc>
+		<id>AG425876</id>
+		<DocumentType>CustomImportForm</DocumentType>
+	</refNoOfCustomForm_1_9_etc>
+	<incoterms>EXW</incoterms>
+	<freeTradeAgreement>
+		<id>FTA</id>
+		<DocumentType>FreeTradeAgreement</DocumentType>
+		<DocumentDescription></DocumentDescription>
+	</freeTradeAgreement>
+	<refNoOfCustomForm_2>
+		<id></id>
+		<DocumentType>k2</DocumentType>
+	</refNoOfCustomForm_2>
+	<issuerDigitalSignature>string</issuerDigitalSignature>
+	<totalFeeChargeAmount>number</totalFeeChargeAmount>
+	<feeChargeDetails>
+		<amount>number</amount>
+		<reason>string</reason>
+	</feeChargeDetails>
+	<totalPayableAmount>2514.5</totalPayableAmount>
+	<totalNetAmount>0</totalNetAmount>
+	<supplierDetails>
+		<name>SkillQuotient</name>
+		<additionalAccountID>string</additionalAccountID>
+		<additionalAccountName>string</additionalAccountName>
+		<addressLine1>Plaza Sentral</addressLine1>
+		<addressLine2>Level 08</addressLine2>
+		<addressLine3>Building 1</addressLine3>
+		<postCode>25150</postCode>
+		<city>Kuantan</city>
+		<state>10</state>
+		<country>MYS</country>
+		<registrationNo>OTH9826382</registrationNo>
+		<mykadIdNo>string</mykadIdNo>
+		<passportNumber>string</passportNumber>
+		<armyNumber>string</armyNumber>
+		<sstRegistrationNumber>SST98273927</sstRegistrationNumber>
+		<tin>C2865016060</tin>
+		<tourismTaxRegistrationNumber>string</tourismTaxRegistrationNumber>
+		<email>umob@gmail.com</email>
+		<contactNumber>+60123456789</contactNumber>
+		<partyIdentificationType>sstRegistrationNumber</partyIdentificationType>
+		<msicCode>47413</msicCode>
+		<businessActivityDescription>Telecommunication equipment</businessActivityDescription>
+		<authNoCertExporter>
+			<id></id>
+			<schemeAgencyName>CertEx</schemeAgencyName>
+		</authNoCertExporter>
+	</supplierDetails>
+	<buyerDetails>
+		<name>PS SDN BHD</name>
+		<addressLine1>No 12-15</addressLine1>
+		<addressLine2>Jalan Selangor 1</addressLine2>
+		<addressLine3>Lorong 21</addressLine3>
+		<postCode>45700</postCode>
+		<city>Kuala Selangor</city>
+		<state>10</state>
+		<country>MYS</country>
+		<registrationNo>OTH9826382</registrationNo>
+		<mykadIdNo>020202017653</mykadIdNo>
+		<passportNumber>string</passportNumber>
+		<armyNumber>string</armyNumber>
+		<sstRegistrationNumber>SST98273927</sstRegistrationNumber>
+		<tin>EI00000000010</tin>
+		<email>ps23@gmail.com</email>
+		<contactNumber>0123456789</contactNumber>
+		<partyIdentificationType>sstRegistrationNumber</partyIdentificationType>
+	</buyerDetails>
+	<shippingDetails>
+		<name>Raisul</name>
+		<addressLine1>No 12-15</addressLine1>
+		<addressLine2>Jalan Selangor 1</addressLine2>
+		<addressLine3>Lorong 21</addressLine3>
+		<postCode>45700</postCode>
+		<city>Kuala Selangor</city>
+		<state>10</state>
+		<country>MYS</country>
+		<registrationNo>OTH9826382</registrationNo>
+		<mykadIdNo>string</mykadIdNo>
+		<passportNumber>string</passportNumber>
+		<armyNumber>string</armyNumber>
+		<tin>string</tin>
+		<partyIdentificationType>sstRegistrationNumber</partyIdentificationType>
+		<shipmentId>string</shipmentId>
+		<shipmentFreightAllowanceChargeIndicator>true</shipmentFreightAllowanceChargeIndicator>
+		<shipmentAllowanceChargeAmount>0</shipmentAllowanceChargeAmount>
+		<shipmentAllowanceChargeReason>string</shipmentAllowanceChargeReason>
+	</shippingDetails>
+	<invoiceDetails>
+		<productTariffCode>9800.00.0010</productTariffCode>
+		<productDescription>Umobile Router</productDescription>
+		<originCountry>string</originCountry>
+		<quantity>7</quantity>
+		<measurement>PCS</measurement>
+		<classification>003</classification>
+		<unitPrice>450</unitPrice>
+		<totalDiscountAmount>0</totalDiscountAmount>
+		<totalDiscountDetails>
+			<discountAmount>number</discountAmount>
+			<discountRate>number</discountRate>
+			<discountReason>string</discountReason>
+		</totalDiscountDetails>
+		<subTotal>3150</subTotal>
+		<lineTotalExcludingTax>3195</lineTotalExcludingTax>
+		<totalFeeChargeAmount>45</totalFeeChargeAmount>
+		<feeChargeDetails>
+			<rate>0.014285714</rate>
+			<amount>45</amount>
+			<reason>aasasasas</reason>
+		</feeChargeDetails>
+		<taxAmount>319.5</taxAmount>
+		<taxAmountDetails>
+			<taxType>01</taxType>
+			<amount>319.5</amount>
+			<rate>0.014285714</rate>
+			<taxScheme></taxScheme>
+			<taxSchemeID></taxSchemeID>
+			<taxSchemeAgencyID></taxSchemeAgencyID>
+			<reason>string</reason>
+		</taxAmountDetails>
+	</invoiceDetails>
+</root>

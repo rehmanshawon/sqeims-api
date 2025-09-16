@@ -1,0 +1,70 @@
+{
+  "root": "Company.VoucherSet.Voucher",
+  "payload": {
+    "rootPath": "Company.VoucherSet.Voucher",
+    "eInvoiceNo": "ID",
+    "invoiceType": "TransactionType",
+    "eInvoiceDate": "DocumentDate",
+    "eInvoiceTime": "DocumentDateTime",
+    "invoiceCurrencyCode": "CurrencyCode",
+    "exchangeRate": "ExchangeRate",
+    "totalExcludingTax": "ForeignAmount",
+    "totalIncludingTax": { "add": ["ForeignAmount", "ForeignVATAmount"] },
+    "totalPayableAmount": { "add": ["ForeignAmount", "ForeignVATAmount"] },
+    "invoiceDetails": "ChargeLineSet.ChargeLine",
+    "invoiceDetails.productDescription": "Description",
+    "invoiceDetails.unitPrice": "ForeignAmount",
+    "invoiceDetails.taxAmount": "ForeignVATAmount",
+    "invoiceDetails.subTotal": "ForeignAmount",
+    "invoiceDetails.lineTotalExcludingTax": "ForeignAmount",
+    "supplierDetails.name": { "or": ["SupplierName", "AXIdentifier.Vendor.Name"] },
+    "supplierDetails.addressLine1": { "or": ["SupplierAddressLine", "AXIdentifier.Vendor.Address"] },
+    "supplierDetails.tin": "SupplierTin",
+    "supplierDetails.registrationNo": "SupplierIdentificationNumber",
+    "supplierDetails.msicCode": "SupplierMsicCode",
+    "supplierDetails.businessActivityDescription": "SupplierBusinessActivityDescription",
+    "supplierDetails.city": { "or": ["SupplierAddressCityName", "AXIdentifier.Vendor.City"] },
+    "supplierDetails.state": "SupplierAddressState",
+    "supplierDetails.contactNumber": "SupplierContactNumber",
+    "buyerDetails.tin": {
+      "AXIdentifier.Customer.RegistrationNumberSet.RegistrationNumber": {
+        "searchKey": { "Type": "TIN" },
+        "valueKey": "Value"
+      }
+    },
+    "buyerDetails.registrationNo": {
+      "AXIdentifier.Customer.RegistrationNumberSet.RegistrationNumber": {
+        "searchKey": { "Type": "ROC" },
+        "valueKey": "Value"
+      }
+    },
+    "buyerDetails.name": "AXIdentifier.Customer.Name",
+    "buyerDetails.addressLine1": "AXIdentifier.Customer.Address",
+    "buyerDetails.city": "AXIdentifier.Customer.City",
+    "buyerDetails.country": "AXIdentifier.Customer.EntityCountry",
+    "buyerDetails.state": "AXIdentifier.Customer.State",
+    "buyerDetails.contactNumber": "Operator.ContactNumber",
+    "buyerDetails.postCode": "AXIdentifier.Customer.postCode",
+    "buyerDetails.email": "Operator.OperatorEmail",
+    "extraFields.customerId": "AXIdentifier.Customer.GWIdentifier",
+    "extraFields.declaration": { "or": ["Description", "JobNumber"] },
+    "extraFields.invoiceDueDate": "OtherAvailableDates.DueDate",
+    "extraFields.goodsDescription": "Shipment.GoodsDescription",
+    "extraFields.actualWeight": "Shipment.ActualWeight",
+    "extraFields.actualVolume": "Shipment.ActualVolume",
+    "extraFields.unitOfVolume": "Shipment.UnitOfVolume",
+    "extraFields.totalPackageCount": "Shipment.TotalPackageCount",
+    "extraFields.packageType": "Shipment.PackageType",
+    "extraFields.voyage": "Shipment.Voyage",
+    "extraFields.masterBills": "Shipment.MasterBills",
+    "extraFields.jobHouseBill": "Shipment.JobHouseBill",
+    "extraFields.customerPort": "AXIdentifier.Customer.Port",
+    "extraFields.shipmentDestinationPortCode": "Shipment.ShipmentDestinationPortCode",
+    "extraFields.shipmentDestinationPortName": "Shipment.ShipmentDestinationPortName",
+    "extraFields.shipmentOriginPortCode": "Shipment.ShipmentOriginPortCode",
+    "extraFields.shipmentOriginPortName": "Shipment.ShipmentOriginPortName",
+    "extraFields.operator": "Operator",
+    "extraFields.estimatedVoyageArrival": "Shipment.EstimatedVoyageArrival",
+    "extraFields.estimatedVoyageDepartureTime": "Shipment.EstimatedVoyageDepartureTime"
+  }
+}

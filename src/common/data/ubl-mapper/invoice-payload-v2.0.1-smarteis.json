@@ -1,0 +1,1077 @@
+{
+  "smartInvVersion": "2.0.1",
+  "eInvoiceNo": {
+    "dataType": "string",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "countryCode": {
+    "dataType": "string",
+    "length": 6,
+    "dataTable": "core_country",
+    "dataColumn": "countryCode",
+    "ubl": "",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": " To be clearified "
+  }, //ubl need to be clearified
+  "eInvoiceDate": {
+    "dataType": "datetime",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:IssueDate",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "eInvoiceTime": {
+    "dataType": "datetime",
+    "length": 9,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:IssueTime",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "invoiceVersion": {
+    "dataType": "string",
+    "length": 5,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:InvoiceTypeCode / @listVersionID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "invoicePurpose": {
+    "dataType": "string",
+    "length": 50,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": "Not present in UBL" // need to clearified
+  },
+  "invoiceCurrencyCode": {
+    "dataType": "string",
+    "length": 3,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:DocumentCurrencyCode",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "invoiceType": {
+    "dataType": "string",
+    "length": 2,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:InvoiceTypeCode",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "orginalInvoiceNo": {
+    "dataType": "string",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": "Not present in UBL internal to (SMARTeIS)"
+  },
+  "freqOfBill": {
+    "dataType": "string",
+    "length": 50,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:InvoicePeriod / cbc:Description",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "billingStartDate": {
+    "dataType": "datetime",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:InvoicePeriod / cbc:StartDate",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "billingEndDate": {
+    "dataType": "datetime",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:InvoicePeriod / cbc:EndDate",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "billRefNumber": {
+    "dataType": "string",
+    "length": 150,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:BillingReference /  cac:AdditionalDocumentReference / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "exchangeRate": {
+    "dataType": "decimal",
+    "length": 15,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:TaxExchangeRate / cbc:CalculationRate",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "paymentMode": {
+    "dataType": "string",
+    "length": 2,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PaymentMeans / cbc:PaymentMeansCode",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "bankAccountNumber": {
+    "dataType": "string",
+    "length": 150,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PaymentMeans / cac:PayeeFinancialAccount / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "paymentTerms": {
+    "dataType": "string",
+    "length": 300,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PaymentTerms / cbc:Note",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "paymentId": {
+    "dataType": "string",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": "need to clearified" // need to be clearified
+  },
+  "prepaymentAmount": {
+    "dataType": "decimal",
+    "length": 50,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PrepaidPayment / cbc:PaidAmount [@currencyID=’MYR’]",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": "currencyID=’MYR’"
+  },
+  "prepaymentDate": {
+    "dataType": "datetime",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PrepaidPayment / cbc:PaidDate",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "prepaymentTime": {
+    "dataType": "datetime",
+    "length": 9,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PrepaidPayment / cbc:PaidTime",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "prepaymentRef": {
+    "dataType": "string",
+    "length": 150,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:PrepaidPayment / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": ""
+  },
+  "issuerDigitalSignature": {
+    "dataType": "string",
+    "length": 100,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:Signature",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "totalExcludingTax": {
+    "dataType": "decimal",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "totalIncludingTax": {
+    "dataType": "decimal",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "totalAdditionalDiscountDetails": [
+    {
+      "additionalDiscountAmount":{
+        "dataType":"decimal",
+        "length": 17,
+        "dataTable": "invoice",
+        "dataColumn": "totalAdditionalDiscountDetails",
+        "ubl": "Invoice.AllowanceCharge.Amount",
+        "valueType": "attribute",
+        "isRequired": "false",
+        "remark":"totalAdditionalDiscountDetails string will contain value for discount amount"
+      }, 
+      "additionalDiscountReason": {
+        "dataType":"string",
+        "length": 10,
+        "dataTable": "invoice",
+        "dataColumn": "totalAdditionalDiscountDetails",
+        "ubl": "Invoice.AllowanceCharge.AllowanceChargeReason",
+        "valueType": "attribute",
+        "isRequired": "true",
+        "remark":"totalAdditionalDiscountDetails string will contain value for discount reason"
+      }
+    }
+  ],
+  "roundingAmount": {
+    "dataType": "decimal",
+    "length": 17,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableRoundingAmount",
+    "valueType": "attribute",
+    "isRequired": "false",
+    "remark": "@currencyID=’MYR’"
+  },
+  "detOfTaxExemption": {
+    "dataType": "object",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": ""
+  },
+  "companyCode": {
+    "dataType": "string",
+    "length": 10,
+    "dataTable": "invoice",
+    "dataColumn": "",
+    "ubl": "/ ubl:Invoice / cbc:ID",
+    "valueType": "attribute",
+    "isRequired": "true",
+    "remark": "Not present in UBL"
+  },
+  // "supplierDetails": {
+  //     // supplierId, conditionally required
+  //     "authNoCertExporter":"", // AdditionalAccountID
+  //     "msicCode":"string", // IndustryClassificationCode
+  //     "registrationNo":"string",  // partyIdentification
+  //     "passportNumber" :"string", // partyIdentification
+  //     "mykadIdNo":"string", // partyIdentification
+  //     "armyNumber":"string", // partyIdentification
+  //     "sstRegistrationNumber": "string", // partyIdentification
+  //     "tin": "string", // partyIdentification
+  //     "tourismTaxRegistrationNumber": "string", // partyIdentification
+  //     "partyIdentificationType": "string", // [BRN| PASSPORT| NRIC|ARMY]
+  //     "addressLine1": "string",
+  //     "addressLine2": "string",
+  //     "addressLine3": "string",
+  //     "postCode": "string",
+  //     "city": "string",
+  //     "state": "string",
+  //     "country": "string",
+  //     "name": "string", // PartyLegalEntity
+  //     "email": "string",
+  //     "website": "string",
+  //     "contactNumber": "string",
+  // },
+  "supplierDetails": {
+    "msicCode": {
+      "dataType": "string",
+      "length": 5,
+      "dataTable": "core_msic_code",
+      "dataColumn": "msicCode",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cbc:IndustryClassificationCode",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "registrationNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "registrationNo",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’NRIC’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "passportNumber": {
+      "dataType": "string",
+      "length": 20,
+      "dataTable": "supplier",
+      "dataColumn": "passportNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’PASSPORT’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "mykadIdNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "mykadIdNo",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "false", // Conditionally mandatory
+      "remark": "need to clearified"
+    },
+    "armyNumber": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "armyNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’ARMY’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "sstRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "supplier",
+      "dataColumn": "sstRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’SST’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "tin": {
+      "dataType": "string",
+      "length": 14,
+      "dataTable": "supplier",
+      "dataColumn": "tin",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’TIN’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "tourismTaxRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "supplier",
+      "dataColumn": "tourismTaxRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’TTX’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "partyIdentificationType": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "supplier",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL internal to (SMARTeIS)"
+    },
+    "addressLine1": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine1",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "addressLine2": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine2",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "addressLine3": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine3",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "postCode": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "postCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "city": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "city",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "state": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_state",
+      "dataColumn": "stateCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:CountrySubentityCode",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "country": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_country",
+      "dataColumn": "countryCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode [@listID=’ISO3166-1’] [@listAgencyID=’6’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "name": {
+      "dataType": "string",
+      "length": 300,
+      "dataTable": "supplier",
+      "dataColumn": "name",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "email": {
+      "dataType": "string",
+      "length": 320,
+      "dataTable": "supplier",
+      "dataColumn": "email",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:Contact / cbc:ElectronicMail",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "website": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "supplier",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL"
+    },
+    "contactNumber": {
+      "dataType": "string",
+      "length": 15,
+      "dataTable": "supplier",
+      "dataColumn": "contactNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:Contact / cbc:Telephone",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    }
+  },
+
+  "buyerDetails": {
+    // "registrationNo": "string", // partyIdentification
+    // "passportNumber": "string", // partyIdentification
+    // "mykadIdNo": "string", // partyIdentification
+    // "armyNumber": "string", // partyIdentification
+    // "sstRegistrationNumber": "string", // partyIdentification
+    // "tin": "string", // partyIdentification
+    // "tourismTaxRegistrationNumber": "string", // partyIdentification
+    // "partyIdentificationType": "string", // [BRN| PASSPORT| NRIC|ARMY]
+    "registrationNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "registrationNo",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’NRIC’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "passportNumber": {
+      "dataType": "string",
+      "length": 20,
+      "dataTable": "supplier",
+      "dataColumn": "passportNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’PASSPORT’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "mykadIdNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "mykadIdNo",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "false", // Conditionally mandatory
+      "remark": "need to clearified"
+    },
+    "armyNumber": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "supplier",
+      "dataColumn": "armyNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’ARMY’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "sstRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "supplier",
+      "dataColumn": "sstRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’SST’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "tin": {
+      "dataType": "string",
+      "length": 14,
+      "dataTable": "supplier",
+      "dataColumn": "tin",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’TIN’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "tourismTaxRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "supplier",
+      "dataColumn": "tourismTaxRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’TTX’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "partyIdentificationType": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "supplier",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL internal to (SMARTeIS)"
+    },
+    "addressLine1": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine1",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "addressLine2": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine2",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "addressLine3": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine3",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "postCode": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "postCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "city": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "city",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "state": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_state",
+      "dataColumn": "stateCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:CountrySubentityCode",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "country": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_country",
+      "dataColumn": "countryCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode [@listID=’ISO3166-1’] [@listAgencyID=’6’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "name": {
+      "dataType": "string",
+      "length": 300,
+      "dataTable": "supplier",
+      "dataColumn": "name",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "email": {
+      "dataType": "string",
+      "length": 320,
+      "dataTable": "supplier",
+      "dataColumn": "email",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:Contact / cbc:ElectronicMail",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "website": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "supplier",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL"
+    },
+    "contactNumber": {
+      "dataType": "string",
+      "length": 15,
+      "dataTable": "supplier",
+      "dataColumn": "contactNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:Contact / cbc:Telephone",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    }
+  },
+
+  "shippingDetails": {
+    // "registrationNo": "string", // partyIdentification
+    // "passportNumber": "string", // partyIdentification
+    // "mykadIdNo": "string", // partyIdentification
+    // "armyNumber": "string", // partyIdentification
+    // "sstRegistrationNumber": "string", // partyIdentification
+    // "tin": "string", // partyIdentification
+    // "tourismTaxRegistrationNumber": "string", // partyIdentification
+    // "partyIdentificationType": "string", // [BRN| PASSPORT| NRIC|ARMY]
+    "registrationNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "shipping",
+      "dataColumn": "registrationNo",
+      "ubl": "/ ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’NRIC’] OR / ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’BRN’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "passportNumber": {
+      "dataType": "string",
+      "length": 20,
+      "dataTable": "shipping",
+      "dataColumn": "passportNumber",
+      "ubl": "/ ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’PASSPORT’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "mykadIdNo": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "shipping",
+      "dataColumn": "mykadIdNo",
+      "ubl": "/ ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’NRIC’]",
+      "valueType": "attribute",
+      "isRequired": "false", // Conditionally mandatory
+      "remark": ""
+    },
+    "armyNumber": {
+      "dataType": "string",
+      "length": 12,
+      "dataTable": "shipping",
+      "dataColumn": "armyNumber",
+      "ubl": "/ ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’ARMY’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Conditionally mandatory"
+    },
+    "sstRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "shipping",
+      "dataColumn": "sstRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’SST’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Not present in UBL"
+    },
+    "tin": {
+      "dataType": "string",
+      "length": 14,
+      "dataTable": "shipping",
+      "dataColumn": "tin",
+      "ubl": "/ ubl:Invoice /  cac:Delivery / cac:DeliveryParty / cac:PartyIdentification / cbc:ID [@schemeID=’TIN’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "tourismTaxRegistrationNumber": {
+      "dataType": "string",
+      "length": 17,
+      "dataTable": "shipping",
+      "dataColumn": "tourismTaxRegistrationNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID [@schemeID=’TTX’]",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Not present in UBL"
+    },
+    "partyIdentificationType": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "shipping",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL internal to (SMARTeIS)"
+    },
+    "addressLine1": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine1",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "addressLine2": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine2",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "addressLine3": {
+      "dataType": "string",
+      "length": 150,
+      "dataTable": "address",
+      "dataColumn": "addressLine3",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:AddressLine / cbc:Line",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "postCode": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "postCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": ""
+    },
+    "city": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "address",
+      "dataColumn": "city",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "state": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_state",
+      "dataColumn": "stateCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cbc:CountrySubentityCode",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "country": {
+      "dataType": "string",
+      "length": 50,
+      "dataTable": "core_country",
+      "dataColumn": "countryCode",
+      "ubl": ". / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode [@listID=’ISO3166-1’] [@listAgencyID=’6’]",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "name": {
+      "dataType": "string",
+      "length": 300,
+      "dataTable": "shipping",
+      "dataColumn": "name",
+      "ubl": "/ ubl:Invoice / cac:Delivery / cac:DeliveryParty / cac:PartyLegalEntity / cbc:RegistrationName",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    },
+    "email": {
+      "dataType": "string",
+      "length": 320,
+      "dataTable": "shipping",
+      "dataColumn": "email",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:Contact / cbc:ElectronicMail",
+      "valueType": "attribute",
+      "isRequired": "false",
+      "remark": "Not present in UBL"
+    },
+    "website": {
+      "dataType": "string",
+      "length": 10,
+      "dataTable": "shipping",
+      "dataColumn": "",
+      "ubl": "/ ubl:Invoice / cbc:ID",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": "Not present in UBL"
+    },
+    "contactNumber": {
+      "dataType": "string",
+      "length": 15,
+      "dataTable": "shipping",
+      "dataColumn": "contactNumber",
+      "ubl": "/ ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:Contact / cbc:Telephone",
+      "valueType": "attribute",
+      "isRequired": "true",
+      "remark": ""
+    }
+  },
+
+    "invoiceDetails": [ 
+        { 
+        "classification": "string", // ItemClassificationCode – value -- [@listID=’CLASS’] 
+        "productDescription": "string",  
+        "unitPrice": "number", // Price  
+        "taxType": {
+          "dataType": "string",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxType",
+          "ubl": "Invoice.TaxTotal.TaxSubtotal.TaxCategory.ID",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark": ""
+        },
+        "taxRate":  {
+          "dataType": "decimal",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxRate",
+          "ubl": "Invoice.InvoiceLine.TaxTotal.TaxSubtotal.Percent",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark": ""
+        },  
+        "taxAmount": {
+          "dataType": "decimal",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxAmount",
+          "ubl": "Invoice.InvoiceLine.TaxTotal.TaxAmount",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark": ""
+        },  
+        "taxCategory": {
+          "dataType": "string",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxCategory",
+          "ubl": "Invoice.InvoiceLine.TaxTotal.TaxSubtotal.TaxCategory.ID",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark": ""
+        },
+        "taxScheme":{
+          "dataType":"string",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxScheme",
+          "ubl": "Invoice.InvoiceLine.TaxTotal.TaxSubtotal.TaxCategory.TaxScheme.ID",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark":"so far we are expecting this field value from client"
+        },     
+        "taxSchemeID":{
+          "dataType":"string",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxSchemeID",
+          "ubl": "Invoice.InvoiceLine.TaxTotal.TaxSubtotal.TaxCategory.TaxScheme.schemeID",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark":"so far we are expecting this field value from client",
+        }, 
+        "taxSchemeAgencyID": {
+          "dataType":"string",
+          "length": 10,
+          "dataTable": "invoice_details",
+          "dataColumn": "taxSchemeAgencyID",
+          "ubl": "Invoice.TaxTotal.TaxSubtotal.TaxCategory.TaxScheme.ID.taxSchemeAgencyID",
+          "valueType": "attribute",
+          "isRequired": "true",
+          "remark":"so far we are expecting this field value from client"
+        }, 
+        "amountExemptedTax": "decimal", 
+        "taxExemptionReason":{"remark":"","ubl":"TaxTotal.TaxSubtotal.TaxCategory.TaxExemptionReason"},
+        "subtotal":"decimal", 
+        "quantity": "number", // InvoicedQuantity 
+        "measurement": "string", // unitCode 
+        "totalDiscountDetails" : [
+          {
+            "discountRate": {
+              "dataType":"decimal",
+              "length": 17,
+              "dataTable": "invoice_details",
+              "dataColumn": "totalDiscountDetails",
+              "ubl": "Invoice.InvoiceLine.AllowanceCharge.MultiplierFactorNumeric",
+              "valueType": "attribute",
+              "isRequired": "true",
+              "remark":"totalDiscountDetails string will contain value for discount rate"
+            }, 
+            "discountAmount":{
+              "dataType":"decimal",
+              "length": 17,
+              "dataTable": "invoice_details",
+              "dataColumn": "totalDiscountDetails",
+              "ubl": "Invoice.InvoiceLine.AllowanceCharge.Amount",
+              "valueType": "attribute",
+              "isRequired": "false",
+              "remark":"totalDiscountDetails string will contain value for discount amount"
+            }, 
+            "discountReason": {
+              "dataType":"string",
+              "length": 10,
+              "dataTable": "invoice_details",
+              "dataColumn": "discountRate",
+              "ubl": "Invoice.InvoiceLine.AllowanceCharge.AllowanceChargeReason",
+              "valueType": "attribute",
+              "isRequired": "true",
+              "remark":"totalDiscountDetails string will contain value for discount reason"
+            }
+          }
+        ],
+        "productTariffCode": "string", // ItemClassificationCode [@listID="PTC"] 
+        "originCountry": "string"
+        }
+    ],
+
+    "additionalDocRef": [
+      {
+          "ID":"E12345678912",
+          "DocumentType":"CustomsImportForm",
+          "mappedFieldName":"customsFormNo1-9-etc"
+      },
+      {
+          "ID":"CIF",
+          "mappedFieldName":"Incoterms"          
+      },
+      {
+          "ID":"FTA",
+          "DocumentType":"FreeTradeAgreement",
+          "DocumentDescription":"string",
+          "mappedFieldName":"freeTradeAgreementInformation"              
+      },
+      {
+          "ID":"E12345678912",
+          "DocumentType":"K2",
+          "mappedFieldName":"customsFormNo-2"              
+      }
+  ]  
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF</title>
+    <style>
+        h1{
+            text-align:center;
+        }
+        main {
+            min-height: 50vh;
+            padding: 1rem;
+            position: relative;
+            padding-bottom: calc(1rem + 100px);
+        }
+
+        .top-centered {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .supplier {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .buyer {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        thead {
+            background: #000;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        tr {
+            break-inside: avoid;
+        }
+
+        tbody tr td {
+            text-align: center;
+        }
+
+        tbody tr td.summary-label {
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .sign-qr {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .right-align {
+            text-align: right;
+        }
+
+        @media print {
+            main {
+                min-height: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <div class="top-centered">
+        <h1>{{ departmentName }}</h1>
+        <span style="text-transform: capitalize;">
+            {{ departmentAddress }}
+        </span>
+        <br>
+        <span>{{ departmentPhone }}</span>
+        <br>
+        <span>{{ departmentEmail }}</span>
+    </div>
+
+    <!-- Supplier Info -->
+    <div class="supplier">
+
+        {{#if isConsolidatedSelfInvoice}}
+            <div class="left">
+                <span>Supplier TIN: {{invoiceDefaultFields.LOCAL_TIN}}</span>
+                <br>
+                <span>Supplier Registration No: NA</span>
+                <br />
+                <span>Supplier SST ID: NA</span>
+                <br>
+                <span>Supplier MSIC Code: NA</span>
+                <br>
+                <span>Supplier business activity description: NA </span>
+                <br>
+            </div>
+        {{else}}
+            <div class="left">
+                <span>Supplier TIN: {{ supplierTIN }}</span>
+                <br>
+                {{#if supplierRegistrationNo}}
+                    <span>Supplier Registration No: {{ supplierRegistrationNo }}</span>
+                {{else if supplierMykadIdNo}}
+                    <span>Supplier Mykad No: {{ supplierMykadIdNo }}</span>
+                {{else}}
+                    <span>Supplier Passport No: {{ supplierPassportNumber }}</span>
+                {{/if}}
+                <br />
+                <span>Supplier SST ID: {{ supplierSstRegistrationNumber }}</span>
+                <br>
+                <span>Supplier MSIC Code: {{ supplierMsicCode }}</span>
+                <br>
+                <span>Supplier Address:</span>
+                <span>{{ supplierSplittedAddress.[0] }},</span>
+                <span>{{ supplierSplittedAddress.[1] }},</span>
+                <span>{{ supplierSplittedAddress.[2] }},</span>
+                <span>{{ supplierSplittedAddress.[3] }},</span>
+                <span>{{ supplierSplittedAddress.[4] }}</span>
+                <br>
+                <span>Company Code: {{ companyCode}}</span>
+                <br>
+                <span>Supplier business activity description: {{ businessActivityDescription }}</span>
+                <br>
+            </div>
+        {{/if}}
+
+        <div class="right">
+            <span style="text-transform: uppercase; font-weight: bold;">E-Invoice</span><br>
+            <span>E-Invoice Type: {{ invoiceType }}</span><br>
+            <span>E-Invoice Version: {{ invoiceVersion }}</span><br>
+            {{#if eInvoiceCode}}
+                <span>E-Invoice Number: {{ eInvoiceCode }}</span><br>
+            {{else}}
+                <span>E-Invoice Number: N/A</span><br>
+            {{/if}}
+            {{#if uuid}}
+                <span>UUID: {{ uuid }}</span><br>
+            {{else}}
+                <span>UUID: N/A</span><br>
+            {{/if}}
+            {{#if origPartyReqInvId}}
+                <span>Original Invoice Ref No: {{ origPartyReqInvoiceId }}</span>
+            {{else}}
+                <span>Original Invoice Ref No: N/A</span>
+            {{/if}}
+            <br>
+            <span>Invoice Date and Time: {{eInvoiceDate}} {{eInvoiceTime}} </span><br>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="buyer">
+        {{#if isConsolidatedNormalInvoice}}
+            <div class="left">
+                <span>Buyer TIN: {{invoiceDefaultFields.LOCAL_TIN}}</span><br>
+                <span>Buyer Name: {{invoiceDefaultFields.SELF_BILL_USER_NAME}}</span><br>
+                <span>Business Identification number: NA</span><br>
+                <span>Buyer Address: NA</span><br>
+                <span>Buyer Contact Number: NA</span><br>
+                <span>Buyer Email: NA</span><br>
+            </div>
+            <div class="right">
+                <span style="text-transform: capitalize;">Payment Mode: NA</span><br>
+                <span>Invoice Currency Code: NA</span><br>
+            </div>
+        {{else}}
+            <div class="left">
+                <span>Buyer TIN: {{ buyerTIN }}</span><br>
+                <span>Buyer Name: {{ buyerName }}</span><br>
+                <span>Business Identification number: {{ businessIdentificationNumber }}</span><br>
+                <span>Buyer Address: {{ buyerAddress }}</span><br>
+                <span>Buyer Contact Number: {{ buyerContactNumber }}</span><br>
+                <span>Buyer Email: {{ buyerEmail }}</span><br>
+            </div>
+            <div class="right">
+                <span style="text-transform: capitalize;">Payment Mode: {{ paymentMode }}</span><br>
+                <span>Invoice Currency Code: {{ invoiceCurrencyCode }}</span><br>
+            </div>
+        {{/if}}
+
+
+
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+        <th>Classification</th>
+        <th>Description</th>
+        <th>Tariff Code</th>
+        <th>Measurement (UOM)</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Sub Total</th>
+        <th>Discount Rate</th>
+        <th>Discount Amount</th>
+        <th>Tax Rate</th>
+        <th>Tax Amount</th>
+        <th>Total (incl. Tax)</th>
+        </thead>
+        <tbody>
+        {{#each invoiceDetails as | invoice |}}
+            <tr>
+                <td>{{ invoice.classification }}</td>
+                <td>{{ invoice.productDescription }}</td>
+                <td>{{ invoice.productTariffCode }}</td>
+                <td>{{ invoice.measurement }}</td>
+                <td>{{ invoice.quantity }}</td>
+                <td  class="right-align">{{ invoice.unitPrice }}</td>
+                <td>{{ invoice.subTotal1 }}</td>
+                <td class="right-align">{{ invoice.discountRate }}</td>
+                <td class="right-align">{{ invoice.discountAmount }}</td>
+                <td>{{ invoice.taxRate }}%</td>
+                <td class="right-align">{{ invoice.taxAmount }}</td>
+                <td class="right-align">{{ invoice.subTotal }}</td>
+            </tr>
+        {{/each}}
+
+        <!-- Fixed rows for summary -->
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="summary-label" colspan="2">Total excluding tax</td>
+            <td></td>
+            <td style="text-align: right;">{{ totalExcludingTax }}</td>
+        </tr>
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="summary-label" colspan="2">Tax amount</td>
+            <td></td>
+            <td style="text-align: right;">{{ totalTaxAmount }}</td>
+        </tr>
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="summary-label" colspan="2">Total including tax</td>
+            <td></td>
+            <td style="text-align: right;">{{ totalIncludingTax }}</td>
+        </tr>
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="summary-label" colspan="2">Total payable amount</td>
+            <td></td>
+            <td style="text-align: right;">{{ totalPayableAmount }}</td>
+        </tr>
+
+        {{!-- <tr class="summary-row">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="summary-label" colspan="2">Paid by - Credit Card</td>
+          <td></td>
+          <td style="text-align: right;"></td>
+        </tr> --}}
+        </tbody>
+    </table>
+
+    <hr />
+
+    <!-- Signature and QR Code -->
+    <div class="sign-qr">
+        <div class="sign">
+            {{#if validatedDateTime}}
+                <span>Date and Time of Validation: {{ validatedDateTime }}</span>
+            {{else}}
+                <span>Date and Time of Validation: N/A</span>
+            {{/if}}
+            <br>
+            <span>This document is a visual presentation of e-invoice</span><br>
+        </div>
+        <div class="qr">
+            <img src={{{ qrCode }}} alt="QR Code" height="80" />
+        </div>
+    </div>
+</main>
+</body>
+
+</html>
